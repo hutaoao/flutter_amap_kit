@@ -1,5 +1,5 @@
 import 'package:amap_location_kit/amap_location_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const ExampleApp());
 
