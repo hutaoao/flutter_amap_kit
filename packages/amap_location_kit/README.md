@@ -1,10 +1,10 @@
 # amap_location_kit
 
-Lightweight native AMap location plugin for Flutter. Uses the official AMap Android/iOS location SDKs directly.
+轻量级 Flutter 高德原生定位插件。直接使用高德官方 Android / iOS 定位 SDK。
 
-## Setup
+## 配置
 
-### 1. Keys and privacy
+### 1. API Key 与隐私声明
 
 ```dart
 AmapLocationKit.setApiKey(androidKey: 'YOUR_ANDROID_KEY', iosKey: 'YOUR_IOS_KEY');
@@ -12,14 +12,14 @@ AmapLocationKit.updatePrivacyShow(hasContains: true, hasShow: true);
 AmapLocationKit.updatePrivacyAgree(true);
 ```
 
-Call the privacy methods before starting location. See the AMap SDK privacy compliance guide.
+隐私合规方法必须在开始定位之前调用，具体请参考高德 SDK 隐私合规指南。
 
-### 2. Android dependency
+### 2. Android 依赖
 
-This plugin declares `com.amap.api:location:6.4.9` as `compileOnly` to avoid duplicate classes when used together with `amap_map_kit` (whose `3dmap` artifact already bundles AMap location classes).
+本插件把 `com.amap.api:location:6.4.9` 声明为 `compileOnly`，避免与 `amap_map_kit`（其 `3dmap` 已内置高德定位类）同时使用时出现 Duplicate class。
 
-- Using **both** `amap_map_kit` and `amap_location_kit`: no extra Android dependency is needed.
-- Using **only** `amap_location_kit`: add this to your app's `android/app/build.gradle(.kts)`:
+- **同时使用 `amap_map_kit` 和 `amap_location_kit`**：无需额外配置 Android 依赖；
+- **只使用 `amap_location_kit`**：在 App 的 `android/app/build.gradle(.kts)` 中添加：
 
 ```kotlin
 dependencies {
@@ -27,25 +27,25 @@ dependencies {
 }
 ```
 
-### 3. Permissions
+### 3. 权限
 
-Android `AndroidManifest.xml`:
+Android `AndroidManifest.xml`：
 
 ```xml
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 ```
 
-iOS `Info.plist`:
+iOS `Info.plist`：
 
 ```xml
 <key>NSLocationWhenInUseUsageDescription</key>
 <string>需要获取您的位置信息用于打卡与地图展示</string>
 ```
 
-Request runtime permission in Dart (for example with `permission_handler`) before calling `start()`.
+调用 `start()` 之前，请在 Dart 侧申请运行时定位权限（例如使用 `permission_handler`）。
 
-## Usage
+## 使用示例
 
 ```dart
 final location = AmapLocationKit();
@@ -64,12 +64,33 @@ await location.start(
   ),
 );
 
-// Stop / release when done
+// 不再需要时停止并释放
 await location.stop();
 await location.dispose();
 ```
 
-## Notes
+## 定位参数
 
-- iOS podspec pins `AMapLocation` to `2.11.0` (tested with this plugin's Swift/ObjC code).
-- This plugin has no affiliation with AMap. AMap SDK license terms apply to the native SDKs.
+`AmapLocationOption`：
+
+- `needAddress`：是否返回逆地理地址信息（默认 `true`）
+- `onceLocation`：单次定位还是连续定位（默认 `false`）
+- `locationInterval`：Android 定位间隔（毫秒，默认 2000）
+- `locationMode`：Android 定位模式（低功耗 / 仅设备 / 高精度）
+- `geoLanguage`：逆地理语言
+- `desiredAccuracy`：iOS 期望定位精度
+- `distanceFilter`：iOS 最小更新距离（米，负数表示不限制）
+- `pausesLocationUpdatesAutomatically`：iOS 是否允许系统自动暂停定位
+
+`AmapLocationResult` 常用字段：
+
+- `success`、`latitude`、`longitude`、`accuracy`
+- `address`、`province`、`city`、`district`、`street`、`adCode`
+- `errorCode`、`errorInfo`（失败时）
+
+## 说明
+
+- iOS podspec 锁定 `AMapLocation 2.11.0`、`AMapFoundation 1.8.2`，与插件原生代码配套验证。
+- 本插件与高德官方无隶属关系，使用高德原生 SDK 需遵守高德开放平台相关许可协议。
+- 仓库：<https://github.com/hutaoao/flutter_amap_kit>
+- 问题反馈：<https://github.com/hutaoao/flutter_amap_kit/issues>

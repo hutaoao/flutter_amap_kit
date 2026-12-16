@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'amap_map_kit'
-  s.version          = '0.1.0'
+  s.version          = '0.1.1'
   s.summary          = 'Lightweight native AMap map view for Flutter.'
   s.description      = <<-DESC
 Lightweight Flutter plugin wrapping the official AMap Android/iOS map SDKs.

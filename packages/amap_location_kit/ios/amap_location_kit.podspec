@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'amap_location_kit'
-  s.version          = '0.1.0'
+  s.version          = '0.1.1'
   s.summary          = 'Lightweight native AMap location plugin for Flutter.'
   s.description      = <<-DESC
 Lightweight Flutter plugin wrapping the official AMap Android/iOS location SDKs.
