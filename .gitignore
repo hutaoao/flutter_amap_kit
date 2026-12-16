@@ -1,12 +1,27 @@
+# OS / IDE
 .DS_Store
+.idea/
+.vscode/
+*.iml
+
+# FVM (`.fvm/` is local SDK cache; `.fvmrc` is committed)
+.fvm/
+
+# Flutter / Dart
 .dart_tool/
 .packages
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
 pubspec.lock
-example/pubspec.lock
-android/.gradle/
-ios/Pods/
-ios/.symlinks/
-*.iml
+**/pubspec.lock
+coverage/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/

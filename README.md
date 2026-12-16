@@ -17,7 +17,7 @@ See the publishing guide in the team knowledge base (`跨端知识库/Flutter核
 
 ## Requirements
 
-- Flutter >= 3.27 / Dart >= 3.3
+- Flutter **3.50.2 (stable)** / Dart 3.14.2 via FVM (`.fvmrc` pins `stable`; minimum supported Flutter is 3.27 for pub consumers)
 - Android: Gradle 8+ / AGP 8+ (works with AGP 9), minSdk 24
 - iOS: 12.0+ (CocoaPods)
 
