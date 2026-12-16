@@ -1,0 +1,15 @@
+name: amap_map_kit_example
+description: Example app for amap_map_kit.
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  amap_map_kit:
+    path: ../
+
+flutter:
+  uses-material-design: true
