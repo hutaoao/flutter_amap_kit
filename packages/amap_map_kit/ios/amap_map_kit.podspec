@@ -5,9 +5,9 @@ Pod::Spec.new do |s|
   s.description      = <<-DESC
 Lightweight Flutter plugin wrapping the official AMap Android/iOS map SDKs.
                        DESC
-  s.homepage         = 'https://github.com/your-org/flutter_amap_kit'
+  s.homepage         = 'https://github.com/hutaoao/flutter_amap_kit'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Flutter AMap Kit contributors' => 'dev@example.com' }
+  s.author           = { 'hutaoao' => 'https://github.com/hutaoao' }
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'

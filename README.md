@@ -9,11 +9,10 @@ This monorepo contains two independent packages ready for publishing on pub.dev:
 
 Both packages talk directly to the official AMap native SDKs (Android Maven / iOS CocoaPods) and avoid obsolete third-party Flutter wrappers.
 
-## Before publishing
+## Repository
 
-Replace the placeholder `homepage`, `repository`, `issue_tracker` (in each `pubspec.yaml`) and `s.homepage` / `s.author` (in each podspec) with your real repository details before running `flutter pub publish`.
-
-See the publishing guide in the team knowledge base (`跨端知识库/Flutter核心/自建Flutter高德插件与发布pub.dev指南.md`) for the complete pub.dev release workflow.
+- GitHub: <https://github.com/hutaoao/flutter_amap_kit>
+- Issues: <https://github.com/hutaoao/flutter_amap_kit/issues>
 
 ## Requirements
 

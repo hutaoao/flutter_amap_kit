@@ -1,9 +1,9 @@
 name: amap_location_kit
 description: Lightweight native AMap location plugin for Flutter (Android/iOS) with continuous/single location and reverse geocoding.
 version: 0.1.0
-homepage: https://github.com/your-org/flutter_amap_kit
-repository: https://github.com/your-org/flutter_amap_kit
-issue_tracker: https://github.com/your-org/flutter_amap_kit/issues
+homepage: https://github.com/hutaoao/flutter_amap_kit
+repository: https://github.com/hutaoao/flutter_amap_kit
+issue_tracker: https://github.com/hutaoao/flutter_amap_kit/issues
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
